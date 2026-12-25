@@ -5,7 +5,7 @@
 <h1 align="center">LIMITLESS (Barbu Mario-Mihael)</h1>
 
 <p align="center">
-  <strong>Silicon-to-Cloud Hardware Assurance • Post-Quantum Cryptography • Binary Analysis & Fuzzing • Cyber-Defense Systems (Rust <code>#![no_std]</code> &amp; Go 1.24)</strong>
+  <strong>Silicon-to-Cloud Hardware Assurance • Post-Quantum Cryptography • Binary Analysis &amp; Fuzzing • Cyber-Defense Systems (Rust <code>#![no_std]</code> &amp; Go 1.24)</strong>
 </p>
 
 <p align="center">
@@ -15,103 +15,80 @@
   <img src="https://img.shields.io/badge/License-Proprietary%20%E2%80%94%20All%20Rights%20Reserved-dc2626?style=for-the-badge" alt="Proprietary License" />
 </p>
 
-<!-- =========================================================================
-     DRAFT PUBLISHING GUIDE (REMOVE THIS BLOCK BEFORE MAKING REPO PUBLIC)
-     =========================================================================
-     This GitHub Profile README repo (`labsfrontier/labsfrontier`) is currently
-     PRIVATE so only you can preview it.
-     - Keep Section A (9 Public Flagships) as-is.
-     - In Section B (12 Private Vault), delete or edit any tool row or
-       <details> block you prefer not to advertise publicly.
-     - When ready to publish on https://github.com/labsfrontier, delete this
-       guide block and switch repository visibility:
-       Settings -> Danger Zone -> Change visibility -> Make public.
-     ========================================================================= -->
-
-> **Draft Preview (Private):** Acest repository special (`labsfrontier/labsfrontier`) este **Privat** în acest moment. Îl poți revizui vizual direct pe GitHub, poți păstra sau elimina orice rând/secțiune din **Secțiunea B (Private Vault)** și, când ești mulțumit, îl poți trece pe **Public** din `Settings → Danger Zone → Change visibility` pentru a apărea automat în capul profilului **https://github.com/labsfrontier**.
-
 ---
 
 ## Executive Engineering Profile
 
-All 21 systems in this portfolio are engineered from first principles with **`#![forbid(unsafe_code)]`** in core Rust crates, **zero external dependencies (`CGO_ENABLED=0`)** across Go control planes, **zero `.unwrap()` / `panic!()`** in production code, **strict CSP / zero-CDN / XSS-free** embedded web consoles, and **100% deterministic, reproducible test suites** (`1,024` top-level tests / `1,056` cases verified locally with zero warnings and zero race conditions).
+All 21 systems in this portfolio are engineered from first principles with **`#![forbid(unsafe_code)]`** in core Rust crates, **zero external dependencies (`CGO_ENABLED=0`)** across Go control planes, **zero `.unwrap()` / `panic!()`** in production code, **strict CSP / zero-CDN / XSS-free** embedded web consoles, and **deterministic, reproducible test suites** (**1,024** top-level tests / **1,056** test cases verified with zero compiler warnings and zero race conditions).
 
 | Metric | Verified Coverage |
 |---|---|
-| **Total Portfolio** | **21 Repositories** (**9 Public Flagships** + **12 Private / NDA Vault**) |
+| **Portfolio Footprint** | **21 Repositories** (**9 Public Flagships** + **12 Private / NDA Vault**) |
 | **Overall Power Rating** | **9.4 / 10** (`3× Tier S+`, `3× Tier S`, `7× Tier A+`, `8× Tier A / A-`) |
-| **Disciplines Covered** | **BlueTeam** (Hardware Root-of-Trust, PQ Crypto, Embedded, AI Containment, DFIR, SIGINT, Network) • **RedTeam** (Fuzzing, Universal Decompilation, Hardware SCA, Symbolic Execution, Binary Audit) • **PurpleTeam** (Adversary Emulation, Nash Game Theory, Sigma Auto-Hardening, Closed-Loop Remediation) |
-| **Verification Discipline** | `RUSTFLAGS="-D warnings"`, `cargo check --no-default-features` (`#![no_std]`), `go test -race -count=1 ./...`, live Rust↔Go E2E & stress suites |
+| **Security Disciplines** | **BlueTeam** (Hardware Root-of-Trust, PQ Crypto, Embedded, AI Containment, DFIR, SIGINT, Network) • **RedTeam** (Fuzzing, Universal Decompilation, Hardware SCA, Symbolic Execution, Binary Audit) • **PurpleTeam** (Adversary Emulation, Nash Game Theory, Sigma Auto-Hardening, Closed-Loop Remediation) |
+| **Engineering Guarantees** | `RUSTFLAGS="-D warnings"`, strict `#![no_std]` (`cargo check --no-default-features`), `go test -race -count=1 ./...`, live Rust↔Go E2E & stress verification |
 | **Licensing** | **Proprietary Source-Available Security & Evaluation License — All Rights Reserved** ([LICENSE](LICENSE)) |
 
 ---
 
-## Section A — Public Flagship Showcase (9 Live Repositories)
+## Public Flagship Showcase (9 Live Repositories)
 
-*Click any repository name to open the live GitHub repository, or click **Preview** to jump directly to its visual emblem and implemented operational scenarios.*
+*Click any repository name to inspect the live codebase, or click **Scenarios** to jump to its visual emblem and implemented operational scenarios.*
 
-| # | Repository | Team Tag | Power Rating | Stack | Verified Tests | Scenarios Preview |
+| # | Repository | Team Discipline | Power Rating | Stack | Verified Tests | Preview |
 |---:|---|---|:---:|---|---:|:---:|
-| 1 | [**veriboot-tpm**](https://github.com/labsfrontier/veriboot-tpm) *(v2.0.0)* | **BlueTeam** *(Hardware Root-of-Trust)* | **9.9 / 10** `S+` | Rust `#![no_std]` 3-crate + Go 1.24 + 5-Tab Console | **220** | [Preview](#tool-veriboot-tpm) |
-| 2 | [**hyperion-forge**](https://github.com/labsfrontier/hyperion-forge) | **RedTeam / PurpleTeam** *(Vuln Research)* | **9.7 / 10** `S+` | Rust 3-crate + Go 1.24 + Web Studio | **117** | [Preview](#tool-hyperion-forge) |
-| 3 | [**pq-horizon**](https://github.com/labsfrontier/pq-horizon) | **BlueTeam** *(Post-Quantum Crypto)* | **9.5 / 10** `S+` | Pure Safe Rust 4-crate Workspace | **92** | [Preview](#tool-pq-horizon) |
-| 4 | [**silicon-sca**](https://github.com/labsfrontier/silicon-sca) | **RedTeam / BlueTeam** *(Hardware SCA)* | **9.0 / 10** `A+` | Pure Safe Rust | **29** | [Preview](#tool-silicon-sca) |
-| 5 | [**encrypted-uart-rs**](https://github.com/labsfrontier/encrypted-uart-rs) | **BlueTeam** *(Embedded Security)* | **8.8 / 10** `A+` | Rust `#![no_std]` + Wokwi ESP32-C3 | **30** | [Preview](#tool-encrypted-uart-rs) |
-| 6 | [**wasm-ai-sandbox**](https://github.com/labsfrontier/wasm-ai-sandbox) | **BlueTeam** *(AI Isolation)* | **8.8 / 10** `A+` | Pure Safe Rust (Wasm 1.0 VM) | **26** | [Preview](#tool-wasm-ai-sandbox) |
-| 7 | [**zero-copy-packet-parser**](https://github.com/labsfrontier/zero-copy-packet-parser) | **BlueTeam** *(Network Defense)* | **8.7 / 10** `A+` | Rust `#![no_std]` Zero-Alloc + Criterion | **27** | [Preview](#tool-zero-copy-packet-parser) |
-| 8 | [**wal-kv-store**](https://github.com/labsfrontier/wal-kv-store) | **BlueTeam** *(Resilient Systems)* | **8.4 / 10** `A` | Rust Async Tokio + CRC32 WAL | **26** | [Preview](#tool-wal-kv-store) |
-| 9 | [**mcp-sys-bridge**](https://github.com/labsfrontier/mcp-sys-bridge) | **BlueTeam** *(Controlled AI Ops)* | **8.4 / 10** `A` | Rust MCP JSON-RPC 2.0 + PTY | **24** | [Preview](#tool-mcp-sys-bridge) |
+| 1 | [**veriboot-tpm**](https://github.com/labsfrontier/veriboot-tpm) *(v2.0.0)* | **BlueTeam** *(Hardware Root-of-Trust)* | **9.9 / 10** `S+` | Rust `#![no_std]` 3-crate + Go 1.24 + 5-Tab Console | **220** | [Scenarios](#1-veriboot-tpm) |
+| 2 | [**hyperion-forge**](https://github.com/labsfrontier/hyperion-forge) | **RedTeam / PurpleTeam** *(Vuln Research)* | **9.7 / 10** `S+` | Rust 3-crate + Go 1.24 + 3-Tab Web Studio | **117** | [Scenarios](#2-hyperion-forge) |
+| 3 | [**pq-horizon**](https://github.com/labsfrontier/pq-horizon) | **BlueTeam** *(Post-Quantum Crypto)* | **9.5 / 10** `S+` | Pure Safe Rust 4-crate Workspace | **92** | [Scenarios](#3-pq-horizon) |
+| 4 | [**silicon-sca**](https://github.com/labsfrontier/silicon-sca) | **RedTeam / BlueTeam** *(Hardware SCA)* | **9.0 / 10** `A+` | Pure Safe Rust | **29** | [Scenarios](#4-silicon-sca) |
+| 5 | [**encrypted-uart-rs**](https://github.com/labsfrontier/encrypted-uart-rs) | **BlueTeam** *(Embedded Security)* | **8.8 / 10** `A+` | Rust `#![no_std]` + Wokwi ESP32-C3 | **30** | [Scenarios](#5-encrypted-uart-rs) |
+| 6 | [**wasm-ai-sandbox**](https://github.com/labsfrontier/wasm-ai-sandbox) | **BlueTeam** *(AI Isolation)* | **8.8 / 10** `A+` | Pure Safe Rust (Wasm 1.0 VM) | **26** | [Scenarios](#6-wasm-ai-sandbox) |
+| 7 | [**zero-copy-packet-parser**](https://github.com/labsfrontier/zero-copy-packet-parser) | **BlueTeam** *(Network Defense)* | **8.7 / 10** `A+` | Rust `#![no_std]` Zero-Alloc + Criterion | **27** | [Scenarios](#7-zero-copy-packet-parser) |
+| 8 | [**wal-kv-store**](https://github.com/labsfrontier/wal-kv-store) | **BlueTeam** *(Resilient Systems)* | **8.4 / 10** `A` | Rust Async Tokio + CRC32 WAL | **26** | [Scenarios](#8-wal-kv-store) |
+| 9 | [**mcp-sys-bridge**](https://github.com/labsfrontier/mcp-sys-bridge) | **BlueTeam** *(Controlled AI Ops)* | **8.4 / 10** `A` | Rust MCP JSON-RPC 2.0 + PTY | **24** | [Scenarios](#9-mcp-sys-bridge) |
 
 ---
 
-<!-- =========================================================================
-     SECTION B: PRIVATE VAULT (12 REPOS)
-     You may keep this entire section as an "Available for Authorized Live Demo
-     & Technical Review" showcase, OR trim/remove any individual rows below
-     before switching this repository from Private to Public.
-     ========================================================================= -->
+## Private / NDA Technical Vault (12 Repositories — Live Demo on Request)
 
-## Section B — Private / NDA Technical Vault (12 Repositories — Live Demo on Request)
+*Complete implementations, automated test suites, and interactive consoles for these 12 systems are maintained in private repositories and available for authorized technical interviews, architecture walkthroughs, or NDA evaluation.*
 
-*Full source code, live builds, and interactive consoles for these 12 repositories are maintained in private repositories and available for authorized technical interviews, screenshare walkthroughs, or NDA evaluation.*
-
-| # | Project | Team Tag | Power Rating | Stack | Verified Tests | Scenarios Preview |
+| # | Project | Team Discipline | Power Rating | Stack | Verified Tests | Preview |
 |---:|---|---|:---:|---|---:|:---:|
-| 10 | **crimson-prism** *(Private)* | **RedTeam + PurpleTeam** | **9.3 / 10** `S` | Rust + Go 1.24 + 3-Tab Purple Studio | **73** | [Preview](#tool-crimson-prism) |
-| 11 | **the-god-eye** *(Private)* | **BlueTeam / PurpleTeam** *(CTI & Graph)* | **9.2 / 10** `S` | Rust + Go 1.24 + Global SVG Map Console | **66** | [Preview](#tool-the-god-eye) |
-| 12 | **obsidian-nexus** *(Private)* | **PurpleTeam** *(Red + Blue Full-Stack)* | **9.1 / 10** `S` | Rust + Go 1.24 + Ratatui + Web War-Room | **59** | [Preview](#tool-obsidian-nexus) |
-| 13 | **sphinx-mixnet** *(Private)* | **BlueTeam** *(OPSEC / Anonymity)* | **8.9 / 10** `A+` | Pure Safe Rust (Ristretto255 + Lioness) | **30** | [Preview](#tool-sphinx-mixnet) |
-| 14 | **sigint-dsp-core** *(Private)* | **BlueTeam** *(SIGINT / RF DSP)* | **8.9 / 10** `A+` | Pure Safe Rust (FFT/STFT/AMC/EW) | **29** | [Preview](#tool-sigint-dsp-core) |
-| 15 | **rv-symcheck** *(Private)* | **RedTeam / BlueTeam** *(Formal/SymExec)* | **8.8 / 10** `A+` | Pure Safe Rust (RV32I Lifter + BV Solver) | **27** | [Preview](#tool-rv-symcheck) |
-| 16 | **pqxdh-ratchet** *(Private)* | **BlueTeam** *(Post-Quantum Comms)* | **8.7 / 10** `A` | Pure Safe Rust (`ML-KEM-768` + `X25519`) | **23** | [Preview](#tool-pqxdh-ratchet) |
-| 17 | **stego-forensics** *(Private)* | **BlueTeam** *(DFIR / Forensics)* | **8.6 / 10** `A` | Zero-Dep Go 1.24 (`CGO_ENABLED=0`) | **31** *(43 cases)* | [Preview](#tool-stego-forensics) |
-| 18 | **netprobe-sentinel** *(Private)* | **BlueTeam** *(Network Threat Hunting)* | **8.6 / 10** `A` | Zero-Dep Go 1.24 (`CGO_ENABLED=0`) | **27** *(43 cases)* | [Preview](#tool-netprobe-sentinel) |
-| 19 | **elf-sentinel** *(Private)* | **BlueTeam / RedTeam** *(Binary Audit)* | **8.5 / 10** `A` | Pure Safe Rust (Zero-Unsafe ELF64) | **23** | [Preview](#tool-elf-sentinel) |
-| 20 | **merkle-audit-ledger** *(Private)* | **BlueTeam** *(Audit Integrity)* | **8.5 / 10** `A` | Pure Safe Rust (RFC 6962 + BLAKE3/Ed25519) | **23** | [Preview](#tool-merkle-audit-ledger) |
-| 21 | **serial-log-tui** *(Private)* | **BlueTeam** *(Telemetry Ops)* | **8.2 / 10** `A-` | Pure Safe Rust (Ratatui + PTY) | **22** | [Preview](#tool-serial-log-tui) |
+| 10 | **crimson-prism** *(Private)* | **RedTeam + PurpleTeam** | **9.3 / 10** `S` | Rust + Go 1.24 + 3-Tab Purple Studio | **73** | [Scenarios](#10-crimson-prism) |
+| 11 | **the-god-eye** *(Private)* | **BlueTeam / PurpleTeam** *(CTI & Graph)* | **9.2 / 10** `S` | Rust + Go 1.24 + Global SVG Map Console | **66** | [Scenarios](#11-the-god-eye) |
+| 12 | **obsidian-nexus** *(Private)* | **PurpleTeam** *(Red + Blue Full-Stack)* | **9.1 / 10** `S` | Rust + Go 1.24 + Ratatui + Web War-Room | **59** | [Scenarios](#12-obsidian-nexus) |
+| 13 | **sphinx-mixnet** *(Private)* | **BlueTeam** *(OPSEC / Anonymity)* | **8.9 / 10** `A+` | Pure Safe Rust (Ristretto255 + Lioness) | **30** | [Scenarios](#13-sphinx-mixnet) |
+| 14 | **sigint-dsp-core** *(Private)* | **BlueTeam** *(SIGINT / RF DSP)* | **8.9 / 10** `A+` | Pure Safe Rust (FFT / STFT / AMC / EW) | **29** | [Scenarios](#14-sigint-dsp-core) |
+| 15 | **rv-symcheck** *(Private)* | **RedTeam / BlueTeam** *(Formal / SymExec)* | **8.8 / 10** `A+` | Pure Safe Rust (RV32I Lifter + BV Solver) | **27** | [Scenarios](#15-rv-symcheck) |
+| 16 | **pqxdh-ratchet** *(Private)* | **BlueTeam** *(Post-Quantum Comms)* | **8.7 / 10** `A` | Pure Safe Rust (`ML-KEM-768` + `X25519`) | **23** | [Scenarios](#16-pqxdh-ratchet) |
+| 17 | **stego-forensics** *(Private)* | **BlueTeam** *(DFIR / Forensics)* | **8.6 / 10** `A` | Zero-Dep Go 1.24 (`CGO_ENABLED=0`) | **31** *(43 cases)* | [Scenarios](#17-stego-forensics) |
+| 18 | **netprobe-sentinel** *(Private)* | **BlueTeam** *(Network Threat Hunting)* | **8.6 / 10** `A` | Zero-Dep Go 1.24 (`CGO_ENABLED=0`) | **27** *(43 cases)* | [Scenarios](#18-netprobe-sentinel) |
+| 19 | **elf-sentinel** *(Private)* | **BlueTeam / RedTeam** *(Binary Audit)* | **8.5 / 10** `A` | Pure Safe Rust (Zero-Unsafe ELF64) | **23** | [Scenarios](#19-elf-sentinel) |
+| 20 | **merkle-audit-ledger** *(Private)* | **BlueTeam** *(Audit Integrity)* | **8.5 / 10** `A` | Pure Safe Rust (RFC 6962 + BLAKE3/Ed25519) | **23** | [Scenarios](#20-merkle-audit-ledger) |
+| 21 | **serial-log-tui** *(Private)* | **BlueTeam** *(Telemetry Ops)* | **8.2 / 10** `A-` | Pure Safe Rust (Ratatui + PTY) | **22** | [Scenarios](#21-serial-log-tui) |
 
 ---
 
-## Operational Scenarios & Visual Previews — Part 1: Public Flagships (1–9)
+## Operational Scenarios & Visual Previews — Public Flagships (1–9)
 
-<!-- TOOL: veriboot-tpm -->
-<a id="tool-veriboot-tpm"></a>
-### 1. veriboot-tpm — `9.9/10 S+` · BlueTeam
-> **Repository:** https://github.com/labsfrontier/veriboot-tpm · **Tests:** `220/220` (`59` `#![no_std]` `tpm2-core` + `68` `firmware-audit` + `45` `veriboot-core` + `48` Go `-race`)
+### 1. veriboot-tpm
+
+> **Power Rating:** `9.9 / 10 (S+)` · **Team:** `BlueTeam (Hardware Root-of-Trust)` · **Visibility:** `Public` · **Tests:** `220/220` (`59` `#![no_std]` `tpm2-core` + `68` `firmware-audit` + `45` `veriboot-core` + `48` Go `-race`) · **Repo:** [labsfrontier/veriboot-tpm](https://github.com/labsfrontier/veriboot-tpm)
 
 <details open>
 <summary><strong>Visual Preview &amp; 12 Silicon-to-Cloud Hardware Assurance Scenarios + Autonomous Remediation</strong></summary>
 
 <p align="center"><img src="assets/emblems/veriboot-tpm.jpg" alt="VeriBoot-TPM Emblem" width="760" /></p>
 
-**Core Capabilities:** Bare-metal `#![no_std]` TPM 2.0 (`ml-kem 0.2.3` NIST FIPS 203 + `x25519-dalek`), TCG DICE layered identity (`UDS → DeviceID → CDI_0..2 → AliasKey`), persistent monotonic NV-Index counters & compound `PolicyPCR + PolicyNV` sealing, Confidential Computing (`AMD SEV-SNP` / `Intel TDX`) attestation, ACPI DMAR / PCIe ACS / Boot Guard Profile-5 auditor, Signed Canonical Firmware SBOM (`veriboot-sbom-v2`), byte-level XOR Hex-Dump Forensics, 3 Zero-Trust Admission Policy profiles (`CLASSIFIED_TOP_SECRET`, `CONFIDENTIAL_CLOUD`, `STANDARD_ENTERPRISE`), and a 5-Tab WAI-ARIA Dark-Ops Console.
+**Core Architecture:** Bare-metal `#![no_std]` TPM 2.0 (`ml-kem 0.2.3` NIST FIPS 203 + `x25519-dalek`), TCG DICE layered identity (`UDS → DeviceID → CDI_0..2 → AliasKey`), persistent monotonic NV-Index counters & compound `PolicyPCR + PolicyNV` sealing, Confidential Computing (`AMD SEV-SNP` / `Intel TDX`) attestation, ACPI DMAR / PCIe ACS / Boot Guard Profile-5 auditor, Signed Canonical Firmware SBOM (`veriboot-sbom-v2`), byte-level XOR Hex-Dump Forensics, 3 Zero-Trust Admission Policy profiles (`CLASSIFIED_TOP_SECRET`, `CONFIDENTIAL_CLOUD`, `STANDARD_ENTERPRISE`), and an embedded 5-Tab WAI-ARIA Dark-Ops Console.
 
 **Implemented Scenarios (12 Built-In + Closed-Loop Remediation + Custom SPI Lab):**
-1. **`healthy-measured-boot` (`100/100 ADMITTED`)** — Full clean measured boot chain across PCR[0..9], DICE `CDI_0..2`, PQ `ML-KEM-1024+X25519` EK activation, SEV-SNP CVM, ACPI DMAR/PCIe ACS, Boot Guard Profile-5, and verified SBOM.
+1. **`healthy-measured-boot` (`100/100 ADMITTED`)** — Clean measured boot across PCR[0..9], DICE `CDI_0..2`, PQ `ML-KEM-1024+X25519` EK activation, SEV-SNP CVM, ACPI DMAR/PCIe ACS, Boot Guard Profile-5, and verified SBOM.
 2. **`evil-maid-spi-patch` (`45/100 QUARANTINED`)** — 1-byte / 1-bit SPI flash tamper on `vmlinuz-veriboot` at offset `0x40` caught by `PCR[8]`, Secure Boot signature check, `PolicyPCR` unseal denial, and byte-level `HexDiffHunk`.
 3. **`rogue-unsigned-dxe` (`45/100 QUARANTINED`)** — Injected unsigned DXE module `evil_dxe_hook.efi` detected via Secure Boot enforcement, golden inventory mismatch, and `PCR[0]` divergence.
 4. **`dbx-rollback-attack` (`10/100 QUARANTINED`)** — Revoked `dbx` bootloader downgrade (`VeriBootLoader.efi`) caught by UEFI `dbx` revocation hash, SVN rollback check, and `PCR[4]`.
-5. **`smm-iommu-dma-breach` (`0/100 QUARANTINED`)** — 7-finding hardware breach: unlocked SMM `D_LCK` / TSEG, RWX `W^X` violation, 2× overlapping DMA regions, and high-entropy SPI flash padding implant.
+5. **`smm-iommu-dma-breach` (`0/100 QUARANTINED`)** — 7-finding hardware breach: unlocked SMM `D_LCK` / TSEG, RWX `W^X` violation, 2× overlapping DMA regions, and high-entropy SPI flash padding anomaly.
 6. **`eventlog-spoof-desync` (`10/100 QUARANTINED`)** — Forged TCG Event Log desynchronized from hardware `PCR[0]` replay digest + `DxeCore.efi` payload patch.
 7. **`pcie-dma-acs-bypass` (`0/100 QUARANTINED`)** — Disabled ACPI DMAR & Interrupt Remapping, unmapped PCIe bus-master DMA, disabled PCIe ACS, hotplug DMA exposure, and unsigned Option-ROM.
 8. **`bootguard-profile-downgrade` (`30/100 QUARANTINED`)** — Boot Guard downgraded to Profile-0 with unlocked OTP fuses + monotonic NV-Index rollback (`observed_nv_epoch 2 < min 5`).
@@ -123,10 +100,9 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 
 </details>
 
-<!-- TOOL: hyperion-forge -->
-<a id="tool-hyperion-forge"></a>
-### 2. hyperion-forge — `9.7/10 S+` · RedTeam / PurpleTeam
-> **Repository:** https://github.com/labsfrontier/hyperion-forge · **Tests:** `117/117` (Rust 3-crate + Go `-race`)
+### 2. hyperion-forge
+
+> **Power Rating:** `9.7 / 10 (S+)` · **Team:** `RedTeam / PurpleTeam (Vuln Research)` · **Visibility:** `Public` · **Tests:** `117/117` (Rust 3-crate + Go `-race`) · **Repo:** [labsfrontier/hyperion-forge](https://github.com/labsfrontier/hyperion-forge)
 
 <details>
 <summary><strong>Visual Preview &amp; Frontier Fuzzing, Universal Decompiler &amp; Stress Scenarios</strong></summary>
@@ -134,17 +110,16 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 <p align="center"><img src="assets/emblems/hyperion-forge.jpg" alt="Hyperion-Forge Emblem" width="760" /></p>
 
 **Implemented Scenarios:**
-1. **Comparative Frontier Fuzzing Arena (`qa-fuzzer`)** — UCB1 multi-armed bandit scheduler + grammar/structure-aware mutations + edge-coverage energy scheduling benchmarked head-to-head against baseline random/naive fuzzers with live SVG coverage curves.
-2. **Universal Multi-ISA Binary Lifting & MBA Deobfuscation (`universal-decompiler`)** — Lifts obfuscated bytecode/Wasm/machine targets into SSA IR, recovers Dominator Trees & structured CFGs with **0 `goto`s**, and algebraically simplifies Mixed Boolean-Arithmetic (MBA) expressions (`wasm_mba_checksum`) into verified equivalent Pseudo-Rust and Pseudo-C.
-3. **Deterministic Crash Triage & Deduplication** — Classifies crash root causes, computes stable crash fingerprints, and minimizes reproducing inputs deterministically.
+1. **Comparative Frontier Fuzzing Arena (`qa-fuzzer`)** — UCB1 multi-armed bandit scheduler + structure-aware mutations + edge-coverage energy scheduling benchmarked head-to-head against baseline fuzzers with live SVG coverage curves.
+2. **Universal Binary Lifting & MBA Deobfuscation (`universal-decompiler`)** — Lifts obfuscated bytecode/Wasm/machine targets into SSA IR, recovers Dominator Trees & structured CFGs with **0 `goto`s**, and algebraically simplifies Mixed Boolean-Arithmetic (MBA) expressions (`wasm_mba_checksum`) into verified equivalent Pseudo-Rust and Pseudo-C.
+3. **Deterministic Crash Triage & Deduplication** — Classifies root causes, computes stable crash fingerprints, and minimizes reproducing inputs deterministically.
 4. **8-Worker Go→Rust Concurrent Decompilation Stress Suite** — Sustained `3,700+ decompilations/sec` with `100%` semantic equivalence checks and embedded 3-tab Dark-Ops Web Studio (Fuzzer Curves/UCB1, Decompiler Studio, Live CFG & DomTree SVG).
 
 </details>
 
-<!-- TOOL: pq-horizon -->
-<a id="tool-pq-horizon"></a>
-### 3. pq-horizon — `9.5/10 S+` · BlueTeam
-> **Repository:** https://github.com/labsfrontier/pq-horizon · **Tests:** `92/92` (Pure Safe Rust 4-crate Workspace)
+### 3. pq-horizon
+
+> **Power Rating:** `9.5 / 10 (S+)` · **Team:** `BlueTeam (Post-Quantum Crypto)` · **Visibility:** `Public` · **Tests:** `92/92` (Pure Safe Rust 4-crate Workspace) · **Repo:** [labsfrontier/pq-horizon](https://github.com/labsfrontier/pq-horizon)
 
 <details>
 <summary><strong>Visual Preview &amp; 5-Stage Frontier Post-Quantum Cryptography Ceremony Scenarios</strong></summary>
@@ -152,18 +127,17 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 <p align="center"><img src="assets/emblems/pq-horizon.jpg" alt="PQ-Horizon Emblem" width="760" /></p>
 
 **Implemented Scenarios (5-Stage Unified Ceremony + Standalone Evaluators):**
-1. **QC-MDPC Code-Based Post-Quantum KEM (`pq-primitives::qcmdpc`)** — Key generation, encapsulation, and BGF/Fujisaki-Okamoto IND-CCA2 decapsulation over $\mathbb{F}_2[x]/(x^{1019}-1)$ (Sophie Germain prime $r=1019$, weight $d=19$, errors $t=18$).
-2. **Multi-Assumption Defense-in-Depth Cascade AEAD** — Combines independent hardness assumptions (code-based KEM + lattice/classical) into cascaded authenticated encryption sealing downstream payloads.
-3. **RLWE / BFV-Style Fully Homomorphic Encryption (`pq-fhe`)** — Negacyclic Cooley–Tukey/Gentleman–Sande NTT with 2-prime CRT `i128` lifting evaluating encrypted arithmetic circuits without decryption (`fhe-eval`).
-4. **Post-Quantum Zero-Knowledge Proofs (`pq-zkp`)** — IKOS / ZKBoo 3-party MPC-in-the-Head proofs over Mersenne-61 ($p = 2^{61}-1$) plus hash-based range proofs (`zkp-prove`, `range-prove`).
+1. **QC-MDPC Code-Based Post-Quantum KEM (`pq-primitives::qcmdpc`)** — Key generation, encapsulation, and BGF/Fujisaki-Okamoto IND-CCA2 decapsulation over `𝔽₂[x]/(x¹⁰¹⁹ − 1)` (Sophie Germain prime `r = 1019`, weight `d = 19`, errors `t = 18`).
+2. **Multi-Assumption Defense-in-Depth Cascade AEAD** — Combines independent hardness assumptions into cascaded authenticated encryption sealing downstream payloads.
+3. **RLWE / BFV-Style Fully Homomorphic Encryption (`pq-fhe`)** — Negacyclic Cooley–Tukey / Gentleman–Sande NTT with 2-prime CRT `i128` lifting evaluating encrypted arithmetic circuits without decryption (`fhe-eval`).
+4. **Post-Quantum Zero-Knowledge Proofs (`pq-zkp`)** — IKOS / ZKBoo 3-party MPC-in-the-Head proofs over Mersenne-61 (`p = 2⁶¹ − 1`) plus hash-based range proofs (`zkp-prove`, `range-prove`).
 5. **Stateful Hash-Based XMSS + Ed25519 Hybrid Attestation** — Signs the full cryptographic transcript with quantum-safe XMSS + classical Ed25519 and verifies tampering resistance end-to-end.
 
 </details>
 
-<!-- TOOL: silicon-sca -->
-<a id="tool-silicon-sca"></a>
-### 4. silicon-sca — `9.0/10 A+` · RedTeam / BlueTeam
-> **Repository:** https://github.com/labsfrontier/silicon-sca · **Tests:** `29/29` (Pure Safe Rust)
+### 4. silicon-sca
+
+> **Power Rating:** `9.0 / 10 (A+)` · **Team:** `RedTeam / BlueTeam (Hardware SCA)` · **Visibility:** `Public` · **Tests:** `29/29` (Pure Safe Rust) · **Repo:** [labsfrontier/silicon-sca](https://github.com/labsfrontier/silicon-sca)
 
 <details>
 <summary><strong>Visual Preview &amp; 5-Stage Hardware Side-Channel Assurance Lab Scenarios</strong></summary>
@@ -171,7 +145,7 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 <p align="center"><img src="assets/emblems/silicon-sca.jpg" alt="Silicon-SCA Emblem" width="760" /></p>
 
 **Implemented Scenarios (`demo --seed 2026`):**
-1. **ISO/IEC 17825 Non-Specific Fixed-vs-Random TVLA (Welch's $t$-Test)** — Flags unprotected FIPS-197 AES-128 (`peak |t| = 24.14 > 4.5` across 13 leaking cycles → `FAIL`) while certifying 1st-order Boolean-masked AES-128 (`peak |t| = 2.99`, `0` leaking cycles → `PASS`) with terminal ASCII scope plots.
+1. **ISO/IEC 17825 Non-Specific Fixed-vs-Random TVLA (Welch's t-Test)** — Flags unprotected FIPS-197 AES-128 (`peak |t| = 24.14 > 4.5` across 13 leaking cycles → `FAIL`) while certifying 1st-order Boolean-masked AES-128 (`peak |t| = 2.99`, `0` leaking cycles → `PASS`) with terminal ASCII scope plots.
 2. **FWHT-Accelerated 1st-Order CPA Key Recovery** — Recovers all 16/16 AES-128 key bytes (`PGE Rank = 0`, `peak |r| ≈ 0.70–0.76`) from noisy power traces (`N=300, sigma=1.5`).
 3. **Clock-Jitter Cross-Correlation Resynchronization & 2nd-Order Bivariate CPA** — Re-aligns `±4`-cycle jittered traces via cross-correlation and verifies 1st-order Boolean masking (`0/16` bytes, `GE = 105.63 bits`) vs centered-product 2nd-order leakage audit.
 4. **Piret–Quisquater Algebraic Penultimate-Round DFA** — Recovers AES round keys from fault-injected ciphertexts and validates dual-redundancy fault countermeasures.
@@ -179,10 +153,9 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 
 </details>
 
-<!-- TOOL: encrypted-uart-rs -->
-<a id="tool-encrypted-uart-rs"></a>
-### 5. encrypted-uart-rs — `8.8/10 A+` · BlueTeam
-> **Repository:** https://github.com/labsfrontier/encrypted-uart-rs · **Tests:** `30/30` (`#![no_std]` + Wokwi ESP32-C3)
+### 5. encrypted-uart-rs
+
+> **Power Rating:** `8.8 / 10 (A+)` · **Team:** `BlueTeam (Embedded Security)` · **Visibility:** `Public` · **Tests:** `30/30` (`#![no_std]` + Wokwi ESP32-C3) · **Repo:** [labsfrontier/encrypted-uart-rs](https://github.com/labsfrontier/encrypted-uart-rs)
 
 <details>
 <summary><strong>Visual Preview &amp; Bare-Metal Embedded Protocol &amp; Wokwi Scenarios</strong></summary>
@@ -191,17 +164,16 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 
 **Implemented Scenarios:**
 1. **Authenticated Zero-Allocation UART/SPI Telemetry** — Monotonic `u64` counter + RFC 8439 ChaCha20-Poly1305 with 14-byte AAD + IEEE 802.3 CRC-32 + COBS `0x00` delimiter framing over `embedded-io` UART and SPI traits.
-2. **Active MitM Ciphertext Tampering with Forged Valid CRC-32** — Demonstrates CRC-32 alone cannot stop an attacker, while Poly1305 MAC authentication deterministically rejects the modified frame before delivery.
+2. **Active MitM Ciphertext Tampering with Forged Valid CRC-32** — Demonstrates CRC-32 alone cannot stop tampering, while Poly1305 MAC authentication deterministically rejects the modified frame before delivery.
 3. **Captured-Frame Replay Attack Rejection** — Strictly monotonic `ReplayProtector` (`seq > last`) drops replayed encrypted frames immediately.
 4. **Corrupted Serial Bus Line Noise & COBS Resynchronization** — Streaming decoder recovers cleanly on the next `0x00` delimiter with zero heap allocation.
 5. **Browser-Runnable Wokwi Virtual ESP32-C3 Firmware** — Ships with `diagram.json` + `wokwi.toml` for 100% digital hardware execution without physical bench boards.
 
 </details>
 
-<!-- TOOL: wasm-ai-sandbox -->
-<a id="tool-wasm-ai-sandbox"></a>
-### 6. wasm-ai-sandbox — `8.8/10 A+` · BlueTeam
-> **Repository:** https://github.com/labsfrontier/wasm-ai-sandbox · **Tests:** `26/26` (Pure Safe Rust)
+### 6. wasm-ai-sandbox
+
+> **Power Rating:** `8.8 / 10 (A+)` · **Team:** `BlueTeam (AI Isolation)` · **Visibility:** `Public` · **Tests:** `26/26` (Pure Safe Rust) · **Repo:** [labsfrontier/wasm-ai-sandbox](https://github.com/labsfrontier/wasm-ai-sandbox)
 
 <details>
 <summary><strong>Visual Preview &amp; 8-Scenario Untrusted AI Code Containment Audit</strong></summary>
@@ -220,10 +192,9 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 
 </details>
 
-<!-- TOOL: zero-copy-packet-parser -->
-<a id="tool-zero-copy-packet-parser"></a>
-### 7. zero-copy-packet-parser — `8.7/10 A+` · BlueTeam
-> **Repository:** https://github.com/labsfrontier/zero-copy-packet-parser · **Tests:** `27/27` (`#![no_std]` Zero-Alloc)
+### 7. zero-copy-packet-parser
+
+> **Power Rating:** `8.7 / 10 (A+)` · **Team:** `BlueTeam (Network Defense)` · **Visibility:** `Public` · **Tests:** `27/27` (`#![no_std]` Zero-Alloc) · **Repo:** [labsfrontier/zero-copy-packet-parser](https://github.com/labsfrontier/zero-copy-packet-parser)
 
 <details>
 <summary><strong>Visual Preview &amp; Wire-Speed Zero-Copy Routing &amp; Benchmark Scenarios</strong></summary>
@@ -234,14 +205,13 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 1. **Zero-Allocation Lifetime-Bound Parsing (`PacketView<'a>` & `TlvIter<'a>`)** — Borrows every header, TLV extension, and payload slice directly from `&'a [u8]` with a runtime global-allocator proof confirming **0 heap allocations**.
 2. **Header Peek Throughput** — `2.0 ns/pkt` (`498.33 Mpps`, `29.70 GiB/s` on 64 B frames).
 3. **Full CRC-32 Validation + 3-TLV Parse + 8-Rule Deterministic `Router`** — `120.4 ns/pkt` (`8.30 Mpps` on 256 B frames); `route_stream` 64-packet batch at `8.86 Mpps` (`2.11 GiB/s`).
-4. **Adversarial Frame Fuzz/Edge Handling** — Clean typed errors (zero `unwrap`/`panic`) on truncated frames, invalid magic/version, CRC mismatch, malformed TLV lengths, and buffer exhaustion.
+4. **Adversarial Frame Edge Handling** — Clean typed errors (zero `unwrap`/`panic`) on truncated frames, invalid magic/version, CRC mismatch, malformed TLV lengths, and buffer exhaustion.
 
 </details>
 
-<!-- TOOL: wal-kv-store -->
-<a id="tool-wal-kv-store"></a>
-### 8. wal-kv-store — `8.4/10 A` · BlueTeam
-> **Repository:** https://github.com/labsfrontier/wal-kv-store · **Tests:** `26/26` (Rust Async Tokio)
+### 8. wal-kv-store
+
+> **Power Rating:** `8.4 / 10 (A)` · **Team:** `BlueTeam (Resilient Systems)` · **Visibility:** `Public` · **Tests:** `26/26` (Rust Async Tokio) · **Repo:** [labsfrontier/wal-kv-store](https://github.com/labsfrontier/wal-kv-store)
 
 <details>
 <summary><strong>Visual Preview &amp; 5-Stage Crash Recovery, Compaction &amp; Async Concurrency Scenarios</strong></summary>
@@ -253,14 +223,13 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 2. **Simulated Power-Loss Crash & Deterministic Replay** — Reconstructs exact committed state from disk after abrupt restart.
 3. **Torn-Write / Corrupted Tail Frame Recovery** — Detects partial or bit-flipped WAL tail records via CRC-32 verification and safely truncates/recovers without data corruption.
 4. **Atomic Online WAL Compaction** — Snapshots live keys into `*.compact.tmp`, `fsync`s file + parent directory, and atomically swaps active WAL to reclaim tombstone bloat.
-5. **Multi-Client Async Tokio TCP Server** — Concurrent client sessions executing text/line protocol operations with graceful shutdown.
+5. **Multi-Client Async Tokio TCP Server** — Concurrent client sessions executing line-protocol operations with graceful shutdown.
 
 </details>
 
-<!-- TOOL: mcp-sys-bridge -->
-<a id="tool-mcp-sys-bridge"></a>
-### 9. mcp-sys-bridge — `8.4/10 A` · BlueTeam
-> **Repository:** https://github.com/labsfrontier/mcp-sys-bridge · **Tests:** `24/24` (Rust MCP + Tokio)
+### 9. mcp-sys-bridge
+
+> **Power Rating:** `8.4 / 10 (A)` · **Team:** `BlueTeam (Controlled AI Ops)` · **Visibility:** `Public` · **Tests:** `24/24` (Rust MCP + Tokio) · **Repo:** [labsfrontier/mcp-sys-bridge](https://github.com/labsfrontier/mcp-sys-bridge)
 
 <details>
 <summary><strong>Visual Preview &amp; AI-Agent Safe Diagnostics, Telemetry &amp; Virtual PTY Scenarios</strong></summary>
@@ -277,18 +246,11 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 
 ---
 
-<!-- =========================================================================
-     PART 2: PRIVATE VAULT SCENARIO PREVIEWS (10-21)
-     You can delete any individual <!-- TOOL: ... --> block below before
-     making this repository Public.
-     ========================================================================= -->
+## Operational Scenarios & Visual Previews — Private / NDA Vault (10–21)
 
-## Operational Scenarios & Visual Previews — Part 2: Private Vault (10–21)
+### 10. crimson-prism
 
-<!-- TOOL: crimson-prism -->
-<a id="tool-crimson-prism"></a>
-### 10. crimson-prism — `9.3/10 S` · RedTeam + PurpleTeam *(Private)*
-> **Status:** Private Repository (`Available for Authorized Live Demo / NDA`) · **Tests:** `73/73` (Rust + Go `-race`)
+> **Power Rating:** `9.3 / 10 (S)` · **Team:** `RedTeam + PurpleTeam` · **Visibility:** `Private (Available for Live Demo / NDA)` · **Tests:** `73/73` (Rust + Go `-race`)
 
 <details>
 <summary><strong>Visual Preview &amp; Adversary Emulation, Nash Game Theory &amp; Sigma Auto-Hardening Scenarios</strong></summary>
@@ -303,10 +265,9 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 
 </details>
 
-<!-- TOOL: the-god-eye -->
-<a id="tool-the-god-eye"></a>
-### 11. the-god-eye — `9.2/10 S` · BlueTeam / PurpleTeam *(Private)*
-> **Status:** Private Repository (`Available for Authorized Live Demo / NDA`) · **Tests:** `66/66` (Rust + Go `-race`)
+### 11. the-god-eye
+
+> **Power Rating:** `9.2 / 10 (S)` · **Team:** `BlueTeam / PurpleTeam (CTI & Graph)` · **Visibility:** `Private (Available for Live Demo / NDA)` · **Tests:** `66/66` (Rust + Go `-race`)
 
 <details>
 <summary><strong>Visual Preview &amp; 6-Theater Global Telemetry Fusion &amp; Attribution Graph Scenarios</strong></summary>
@@ -321,10 +282,9 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 
 </details>
 
-<!-- TOOL: obsidian-nexus -->
-<a id="tool-obsidian-nexus"></a>
-### 12. obsidian-nexus — `9.1/10 S` · PurpleTeam *(Private)*
-> **Status:** Private Repository (`Available for Authorized Live Demo / NDA`) · **Tests:** `59/59` (Rust + Go `-race`)
+### 12. obsidian-nexus
+
+> **Power Rating:** `9.1 / 10 (S)` · **Team:** `PurpleTeam (Red + Blue Full-Stack)` · **Visibility:** `Private (Available for Live Demo / NDA)` · **Tests:** `59/59` (Rust + Go `-race`)
 
 <details>
 <summary><strong>Visual Preview &amp; Closed-Loop Red/Blue/Purple War-Game &amp; Posture Hardening Scenarios</strong></summary>
@@ -338,10 +298,9 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 
 </details>
 
-<!-- TOOL: sphinx-mixnet -->
-<a id="tool-sphinx-mixnet"></a>
-### 13. sphinx-mixnet — `8.9/10 A+` · BlueTeam *(Private)*
-> **Status:** Private Repository (`Available for Authorized Live Demo / NDA`) · **Tests:** `30/30` (Pure Safe Rust)
+### 13. sphinx-mixnet
+
+> **Power Rating:** `8.9 / 10 (A+)` · **Team:** `BlueTeam (OPSEC / Anonymity)` · **Visibility:** `Private (Available for Live Demo / NDA)` · **Tests:** `30/30` (Pure Safe Rust)
 
 <details>
 <summary><strong>Visual Preview &amp; Constant-Size Sphinx Onion Routing &amp; Loopix Traffic-Analysis Scenarios</strong></summary>
@@ -356,10 +315,9 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 
 </details>
 
-<!-- TOOL: sigint-dsp-core -->
-<a id="tool-sigint-dsp-core"></a>
-### 14. sigint-dsp-core — `8.9/10 A+` · BlueTeam *(Private)*
-> **Status:** Private Repository (`Available for Authorized Live Demo / NDA`) · **Tests:** `29/29` (Pure Safe Rust)
+### 14. sigint-dsp-core
+
+> **Power Rating:** `8.9 / 10 (A+)` · **Team:** `BlueTeam (SIGINT / RF DSP)` · **Visibility:** `Private (Available for Live Demo / NDA)` · **Tests:** `29/29` (Pure Safe Rust)
 
 <details>
 <summary><strong>Visual Preview &amp; 5-Stage RF/IQ Spectral Analysis, AMC &amp; EW Jamming Detection Scenarios</strong></summary>
@@ -374,10 +332,9 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 
 </details>
 
-<!-- TOOL: rv-symcheck -->
-<a id="tool-rv-symcheck"></a>
-### 15. rv-symcheck — `8.8/10 A+` · RedTeam / BlueTeam *(Private)*
-> **Status:** Private Repository (`Available for Authorized Live Demo / NDA`) · **Tests:** `27/27` (Pure Safe Rust)
+### 15. rv-symcheck
+
+> **Power Rating:** `8.8 / 10 (A+)` · **Team:** `RedTeam / BlueTeam (Formal / SymExec)` · **Visibility:** `Private (Available for Live Demo / NDA)` · **Tests:** `27/27` (Pure Safe Rust)
 
 <details>
 <summary><strong>Visual Preview &amp; RISC-V RV32I Symbolic Execution, Dual-Taint &amp; Constant-Time Scenarios</strong></summary>
@@ -391,10 +348,9 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 
 </details>
 
-<!-- TOOL: pqxdh-ratchet -->
-<a id="tool-pqxdh-ratchet"></a>
-### 16. pqxdh-ratchet — `8.7/10 A` · BlueTeam *(Private)*
-> **Status:** Private Repository (`Available for Authorized Live Demo / NDA`) · **Tests:** `23/23` (Pure Safe Rust)
+### 16. pqxdh-ratchet
+
+> **Power Rating:** `8.7 / 10 (A)` · **Team:** `BlueTeam (Post-Quantum Comms)` · **Visibility:** `Private (Available for Live Demo / NDA)` · **Tests:** `23/23` (Pure Safe Rust)
 
 <details>
 <summary><strong>Visual Preview &amp; Hybrid Post-Quantum Handshake, Double Ratchet &amp; Shamir Backup Scenarios</strong></summary>
@@ -404,14 +360,13 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 **Implemented Scenarios:**
 1. **Hybrid Post-Quantum PQXDH Handshake (`ML-KEM-768` + `X25519` + `Ed25519`)** — Mutual transcript-bound signatures defeat Harvest-Now-Decrypt-Later quantum adversaries and active PQ downgrade MitM attacks.
 2. **Forward-Secret & Post-Compromise-Healing Double Ratchet** — Asynchronous DH ratchet turns heal after endpoint RAM compromise; strict `MAX_SKIP=64` / `MAX_SKIP_TOTAL=256` prevents skipped-key memory exhaustion DoS; header AAD tamper triggers atomic rollback.
-3. **Verifiable $t$-of-$n$ Shamir Secret Sharing over $GF(2^8)$** — Constant-time field arithmetic + share commitments reject tampered recovery shares; `ZeroizeOnDrop` wipes every secret in memory.
+3. **Verifiable `t`-of-`n` Shamir Secret Sharing over `GF(2⁸)`** — Constant-time field arithmetic + share commitments reject tampered recovery shares; `ZeroizeOnDrop` wipes every secret in memory.
 
 </details>
 
-<!-- TOOL: stego-forensics -->
-<a id="tool-stego-forensics"></a>
-### 17. stego-forensics — `8.6/10 A` · BlueTeam *(Private)*
-> **Status:** Private Repository (`Available for Authorized Live Demo / NDA`) · **Tests:** `31` top-level / `43` cases (Pure Go `-race`)
+### 17. stego-forensics
+
+> **Power Rating:** `8.6 / 10 (A)` · **Team:** `BlueTeam (DFIR / Forensics)` · **Visibility:** `Private (Available for Live Demo / NDA)` · **Tests:** `31` top-level / `43` cases (Pure Go `-race`)
 
 <details>
 <summary><strong>Visual Preview &amp; Multi-Modal Steganalysis &amp; Polyglot Media Carving Scenarios</strong></summary>
@@ -419,17 +374,16 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 <p align="center"><img src="assets/emblems/stego-forensics.jpg" alt="Stego-Forensics Emblem" width="760" /></p>
 
 **Implemented Scenarios (`synthetic-forensic-corpus` — 6-Artifact Concurrent Pipeline):**
-1. **Westfeld–Pfitzmann Chi-Square ($\chi^2$) Pair-of-Values Attack** — Detects sequential and partial LSB payload embedding in lossless images.
-2. **Fridrich–Goljan RS (Regular–Singular) Steganalysis** — Estimates hidden payload embedding rate ($\hat{p}$) across pixel groups to expose scattered LSB steganography.
+1. **Westfeld–Pfitzmann Chi-Square (`χ²`) Pair-of-Values Attack** — Detects sequential and partial LSB payload embedding in lossless images.
+2. **Fridrich–Goljan RS (Regular–Singular) Steganalysis** — Estimates hidden payload embedding rate (`p̂`) across pixel groups to expose scattered LSB steganography.
 3. **16-Bit PCM WAV Audio LSB Analysis** — Flags hidden binary channels concealed inside uncompressed audio captures.
 4. **Polyglot & Trailing-Payload Container Carving** — Extracts appended ZIP/ELF/secondary payloads hidden past image EOF markers with zero CGo and zero external dependencies.
 
 </details>
 
-<!-- TOOL: netprobe-sentinel -->
-<a id="tool-netprobe-sentinel"></a>
-### 18. netprobe-sentinel — `8.6/10 A` · BlueTeam *(Private)*
-> **Status:** Private Repository (`Available for Authorized Live Demo / NDA`) · **Tests:** `27` top-level / `43` cases (Pure Go `-race`)
+### 18. netprobe-sentinel
+
+> **Power Rating:** `8.6 / 10 (A)` · **Team:** `BlueTeam (Network Threat Hunting)` · **Visibility:** `Private (Available for Live Demo / NDA)` · **Tests:** `27` top-level / `43` cases (Pure Go `-race`)
 
 <details>
 <summary><strong>Visual Preview &amp; Deep Packet Inspection, JA3, C2 Beaconing &amp; Adversarial PCAP Scenarios</strong></summary>
@@ -445,10 +399,9 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 
 </details>
 
-<!-- TOOL: elf-sentinel -->
-<a id="tool-elf-sentinel"></a>
-### 19. elf-sentinel — `8.5/10 A` · BlueTeam / RedTeam *(Private)*
-> **Status:** Private Repository (`Available for Authorized Live Demo / NDA`) · **Tests:** `23/23` (Pure Safe Rust)
+### 19. elf-sentinel
+
+> **Power Rating:** `8.5 / 10 (A)` · **Team:** `BlueTeam / RedTeam (Binary Audit)` · **Visibility:** `Private (Available for Live Demo / NDA)` · **Tests:** `23/23` (Pure Safe Rust)
 
 <details>
 <summary><strong>Visual Preview &amp; Zero-Unsafe ELF64 Binary Hardening &amp; Packed Implant Triage Scenarios</strong></summary>
@@ -462,10 +415,9 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 
 </details>
 
-<!-- TOOL: merkle-audit-ledger -->
-<a id="tool-merkle-audit-ledger"></a>
-### 20. merkle-audit-ledger — `8.5/10 A` · BlueTeam *(Private)*
-> **Status:** Private Repository (`Available for Authorized Live Demo / NDA`) · **Tests:** `23/23` (Pure Safe Rust)
+### 20. merkle-audit-ledger
+
+> **Power Rating:** `8.5 / 10 (A)` · **Team:** `BlueTeam (Audit Integrity)` · **Visibility:** `Private (Available for Live Demo / NDA)` · **Tests:** `23/23` (Pure Safe Rust)
 
 <details>
 <summary><strong>Visual Preview &amp; RFC 6962 Tamper-Evident Audit Log &amp; Split-View Attack Scenarios</strong></summary>
@@ -480,10 +432,9 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 
 </details>
 
-<!-- TOOL: serial-log-tui -->
-<a id="tool-serial-log-tui"></a>
-### 21. serial-log-tui — `8.2/10 A-` · BlueTeam *(Private)*
-> **Status:** Private Repository (`Available for Authorized Live Demo / NDA`) · **Tests:** `22/22` (Pure Safe Rust)
+### 21. serial-log-tui
+
+> **Power Rating:** `8.2 / 10 (A-)` · **Team:** `BlueTeam (Telemetry Ops)` · **Visibility:** `Private (Available for Live Demo / NDA)` · **Tests:** `22/22` (Pure Safe Rust)
 
 <details>
 <summary><strong>Visual Preview &amp; Interactive Ratatui Serial/PTY Dashboard &amp; Headless CI Scenarios</strong></summary>
@@ -502,6 +453,6 @@ All 21 systems in this portfolio are engineered from first principles with **`#!
 ## License & Authorized Evaluation Notice
 
 **Proprietary Source-Available License — Strict Security & Evaluation Only (All Rights Reserved).**  
-Copyright © 2026 **LIMITLESS (Barbu Mario-Mihael)**.
+Copyright © 2026 **LIMITLESS (Barbu Mario-Mihael)** (`@labsfrontier`).
 
 All repositories in this portfolio are made available strictly for authorized technical evaluation, recruitment review, and defensive security inspection. Modification, derivative works, redistribution, commercial exploitation, SaaS hosting, or resale without prior explicit written consent signed by **LIMITLESS (Barbu Mario-Mihael)** is strictly prohibited. See [LICENSE](LICENSE).
